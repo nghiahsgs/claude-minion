@@ -219,7 +219,7 @@ Khi nhờ Claude làm 1 task lớn (vd: audit security cả repo):
 - Complex research: **3-5 subagents** parallel cùng lúc
 - Rare case: 10+ subagents chia trách nhiệm rõ
 
-<span class="caption">Nguồn: anthropic.com/engineering/multi-agent-research-system</span>
+<span class="caption">Nguồn: anthropic.com/engineering/multi-agent-research-system — *13/06/2025* (số liệu ~10 tháng tuổi, chưa update)</span>
 
 ---
 
@@ -526,24 +526,25 @@ P2 (Should): Unify email verification (3 chỗ) vào utility chung
 
 ---
 
-## 🧱 5 Building Blocks (Anthropic paper)
+## 🧱 Anthropic's "Building Effective Agents"
 
-**"Building Effective Agents"** — Anthropic chia agent patterns thành 5 blocks:
+### 🏗️ Foundation
 
-<br>
+**Augmented LLM** — 1 LLM + retrieval + tools + memory. Base case của mọi agentic system.
 
-1. **Augmented LLM** — 1 agent + tools + retrieval (base case)
-2. **Prompt Chaining** — sequential, output của step N feed vào N+1
-3. **Routing** — classifier → chọn specialist phù hợp
-4. **Parallelization** — fan-out + merge (voting hoặc aggregation)
-5. **Orchestrator-Workers** — lead agent điều phối, workers chạy parallel
+### 🔁 5 Workflow Patterns
 
-<br>
+1. **Prompt Chaining** — sequential, output step N → input step N+1
+2. **Routing** — classifier → gửi task đến specialist phù hợp
+3. **Parallelization** — fan-out + aggregate (voting hoặc merge)
+4. **Orchestrator-Workers** — lead LLM decompose + delegate
+5. **Evaluator-Optimizer** — generator + evaluator loop
 
-Thêm 2 patterns Claude Code hỗ trợ:
+### 🤖 Agents (tách biệt)
 
-6. **Evaluator-Optimizer** — generator + critic loop
-7. **Blackboard** — shared memory cho long-running collaboration
+Model tự decide next step, không preset workflow. Dùng cho task open-ended.
+
+<span class="caption">Nguồn: anthropic.com/engineering/building-effective-agents (Dec 2024)</span>
 
 ---
 
@@ -760,17 +761,17 @@ Agents read/write chung vào **file/memory store** → coordinate async.
 | **Claude Opus 4.7** | **87.6%** | Hiện SOTA (April 2026) |
 | GPT-5.3-Codex | 85.0% | #2 |
 | Claude Sonnet 4.6 | 79.6% | Faster, rẻ hơn |
-| Gemini 3.1 Pro | 80.6% | #3 |
+| Gemini 3.1 Pro | 75.0% | Google competitor |
 
 <br>
 
-### ⚠️ Nhưng 87.6% KHÔNG nghĩa là:
+### ⚠️ Quan trọng: SWE-Bench bị "nhiễm"
 
-<span class="bad">❌</span> *"87.6% công việc engineer được auto"*
-
-<span class="good">✅</span> *"9 trên 10 bug well-scoped có thể auto-fix"*
-
-**Không cover:** architecture decisions, requirement clarification, cross-repo impacts.
+- OpenAI xác nhận **mọi frontier model đều bị training data leakage** → đã dừng report
+- SWE-Bench Pro là eval tin cậy hơn
+- 87.6% **KHÔNG** = *"87.6% công việc engineer được auto"*
+- Mà = *"9/10 bug well-scoped có thể auto-fix"*
+- Không cover: architecture, requirement clarification, cross-repo impacts
 
 ---
 
@@ -783,12 +784,14 @@ Agents read/write chung vào **file/memory store** → coordinate async.
 | **ServiceNow** | Giảm **95%** thời gian sales prep |
 | **Altana** (Supply Chain AI) | **2-10×** developer velocity |
 | **Behavox** (Compliance) | Rolled out hundreds of devs |
-| **Anthropic internal** | **5 PRs/day/engineer** (bt: 1-2) |
-| **Anthropic internal** | 70-90% code generated with Claude |
+| **Anthropic Claude Code team** | ~**5 PRs/day/engineer** |
+| **Anthropic internal adoption** | 59% daily work use Claude, +50% productivity |
 
 <br>
 
-**Interesting:** 27% Claude Code tasks = việc **mà không có tool sẽ không làm được** (new capability, không chỉ faster).
+**Insight đắt giá:** **27%** công việc Claude Code assist = tasks **mà team sẽ KHÔNG làm nếu không có tool** — tức AI mở **new capability**, không chỉ faster.
+
+<span class="caption">Nguồn: anthropic.com/research/how-ai-is-transforming-work-at-anthropic — *02/12/2025*</span>
 
 ---
 
@@ -813,29 +816,30 @@ Agents read/write chung vào **file/memory store** → coordinate async.
 
 <span class="good">✅ Fix:</span> Hard token limits, max iterations, graceful degradation.
 
-<span class="caption">Nguồn: dev.to/waxell/the-47000-agent-loop</span>
+<span class="caption">Nguồn: dev.to/waxell/the-47000-agent-loop-why-token-budget-alerts-arent-budget-enforcement — *24/03/2026*</span>
 
 ---
 
-## ⚖️ "Productivity Paradox"
+## ⚖️ "Productivity Paradox" — 2 studies
 
-**METR Study 2025:**
-
-<br>
+### Faros AI (phân tích Claude Code usage)
 
 | Level | Findings |
 |---|---|
-| **Individual engineer** | 🟢 +21% tasks, +98% PRs merged |
+| **Individual dev** | 🟢 **+21% tasks**, **+98% PRs** merged |
 | **Team throughput** | 🟡 DORA metrics **KHÔNG ĐỔI** |
-| **Code review time** | 🔴 **+91%** (bottleneck chuyển xuống dưới) |
-| **Expert dev, familiar codebase** | 🔴 **-19% slower** với AI (perception lệch 20% faster) |
+| **Code review time** | 🔴 **+91%** (bottleneck chuyển xuống review) |
+
+### METR Study (July 2025, randomized trial)
+
+| Level | Findings |
+|---|---|
+| **Expert dev, familiar codebase** | 🔴 **-19% slower** với AI |
+| **Perception** | ❗ Devs tưởng mình +20% faster (lệch 39 điểm) |
 
 <br>
 
-**Bài học:**
-- "2× velocity" là thật **per engineer**
-- **Không scale** to team mà không đổi process (review parallel, automation)
-- Không phải ai cũng nên dùng Claude Code cho mọi task
+**Bài học:** AI mạnh với dev mới / codebase lạ, **không đảm bảo** nhanh hơn cho expert trên codebase quen thuộc.
 
 ---
 
