@@ -17,6 +17,10 @@ claude-minion/
 
 ## 🎬 Xem slides
 
+### Cách 0 — Tải PDF (xem ngay, không cần cài gì)
+
+📄 **[slides.pdf](./slides.pdf)** — bản PDF đã build sẵn, click để xem/tải.
+
 ### Cách 1 — VSCode (dễ nhất)
 
 1. Cài extension **[Marp for VS Code](https://marketplace.visualstudio.com/items?itemName=marp-team.marp-vscode)**
