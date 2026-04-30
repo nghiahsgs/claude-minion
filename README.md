@@ -7,6 +7,7 @@ Tài liệu seminar về agents và sub-agents của Claude Code — cách tạo
 ```
 claude-minion/
 ├── slides.md           ← Slides chính (Marp format)
+├── slides.pdf          ← Bản PDF đã build sẵn
 ├── notes.md            ← Briefing chi tiết (15 phần, bản VN)
 ├── demo-agents/        ← 3 agent files để demo live
 │   ├── security-auditor.md
